@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviasales — Cheap Flights, Airline Tickets & Travel Deals</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#" class="brand-logo" aria-label="Aviasales Home">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <span>aviasales</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#hero-section" class="nav-link active" data-i18n="nav_flights">Flights</a>
+          <a href="#destinations-section" class="nav-link" data-i18n="nav_hotels">Hotels</a>
+          <a href="#deals-section" class="nav-link" data-i18n="nav_deals">Travel deals</a>
+          <a href="#faq-section" class="nav-link" data-i18n="nav_help">Help</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <!-- Language Selector -->
+        <div class="dropdown-wrap">
+          <button class="nav-pill" id="langBtn" aria-label="Select Language">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="currentLangLabel">EN</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu" id="langMenu">
+            <button class="dropdown-item active" data-lang="EN">English (EN)</button>
+            <button class="dropdown-item" data-lang="UZ">O'zbekcha (UZ)</button>
+            <button class="dropdown-item" data-lang="RU">Русский (RU)</button>
+          </div>
+        </div>
+
+        <!-- Currency Selector -->
+        <div class="dropdown-wrap">
+          <button class="nav-pill" id="currBtn" aria-label="Select Currency">
+            <span id="currentCurrLabel">USD $</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu" id="currMenu">
+            <button class="dropdown-item active" data-curr="USD">USD ($) — US Dollar</button>
+            <button class="dropdown-item" data-curr="EUR">EUR (€) — Euro</button>
+            <button class="dropdown-item" data-curr="UZS">UZS — Uzbek Som</button>
+            <button class="dropdown-item" data-curr="GBP">GBP (£) — British Pound</button>
+          </div>
+        </div>
+
+        <!-- Login / Profile -->
+        <button class="btn-login" id="loginOpenBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="loginBtnText" data-i18n="nav_login">Log in</span>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <span style="font-weight:800; font-size:1.2rem; color:var(--brand-blue);">aviasales</span>
+        <button id="closeDrawerBtn" style="font-size:1.5rem; padding:4px 10px;">×</button>
+      </div>
+      <div class="mobile-nav-list">
+        <a href="#hero-section" class="mobile-nav-link" data-i18n="nav_flights">Flights</a>
+        <a href="#destinations-section" class="mobile-nav-link" data-i18n="nav_hotels">Hotels</a>
+        <a href="#deals-section" class="mobile-nav-link" data-i18n="nav_deals">Travel deals</a>
+        <a href="#faq-section" class="mobile-nav-link" data-i18n="nav_help">Help</a>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
+      <button class="btn-yellow" style="width:100%;" id="mobileLoginBtn" data-i18n="nav_login">Log in / Profile</button>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="hero-blob-1"></div>
+      <div class="hero-blob-2"></div>
+    </div>
+
+    <!-- Floating Travel Badges -->
+    <div class="floating-badge fb-1">
+      <div class="fb-icon">✈️</div>
+      <div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">Direct route</div>
+        <div>Tashkent → Istanbul</div>
+      </div>
+    </div>
+    <div class="floating-badge fb-2">
+      <div class="fb-icon">🔥</div>
+      <div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">Price drop alert</div>
+        <div>-32% off to Dubai</div>
+      </div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-badge-pill">
+        <span>⚡</span>
+        <span data-i18n="hero_pill">Compare 720+ airlines & agencies in seconds</span>
+      </div>
+      <h1 class="hero-title" data-i18n="hero_title">Find cheap flights</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        The smart way to search, compare, and book airline tickets with zero hidden fees.
+      </p>
+
+      <!-- Aviasales Multi-Input Search Bar -->
+      <form class="search-widget" id="flightSearchForm" autocomplete="off">
+        <!-- From City -->
+        <div class="search-field" id="fromField">
+          <span class="field-label" data-i18n="search_from">From</span>
+          <input type="text" class="field-input" id="fromInput" value="Tashkent" placeholder="Origin city" required />
+          <span class="airport-code" id="fromCode">TAS</span>
+          <div class="city-dropdown" id="fromDropdown"></div>
+        </div>
+
+        <!-- Swap Button -->
+        <button type="button" class="swap-btn" id="swapCitiesBtn" title="Swap cities" aria-label="Swap departure and destination cities">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+
+        <!-- To City -->
+        <div class="search-field" id="toField">
+          <span class="field-label" data-i18n="search_to">To</span>
+          <input type="text" class="field-input" id="toInput" value="Istanbul" placeholder="Where to?" required />
+          <span class="airport-code" id="toCode">IST</span>
+          <div class="city-dropdown" id="toDropdown"></div>
+        </div>
+
+        <!-- Departure Date -->
+        <div class="search-field">
+          <span class="field-label" data-i18n="search_depart">Depart</span>
+          <input type="date" class="field-input" id="departDateInput" required />
+        </div>
+
+        <!-- Return Date -->
+        <div class="search-field">
+          <span class="field-label" data-i18n="search_return">Return</span>
+          <input type="date" class="field-input" id="returnDateInput" />
+        </div>
+
+        <!-- Passengers & Cabin Class -->
+        <div class="search-field" id="paxField" style="cursor:pointer;">
+          <span class="field-label" data-i18n="search_pax">Passengers & Class</span>
+          <div class="field-input" id="paxSummaryText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">1 passenger, Economy</div>
+          
+          <div class="pax-popover" id="paxPopover">
+            <div class="pax-row">
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">Adults</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">12+ years</div>
+              </div>
+              <div class="pax-counter">
+                <button type="button" class="counter-btn" data-type="adults" data-delta="-1">−</button>
+                <span class="counter-val" id="adultsCount">1</span>
+                <button type="button" class="counter-btn" data-type="adults" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="pax-row">
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">Children</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">2–11 years</div>
+              </div>
+              <div class="pax-counter">
+                <button type="button" class="counter-btn" data-type="children" data-delta="-1">−</button>
+                <span class="counter-val" id="childrenCount">0</span>
+                <button type="button" class="counter-btn" data-type="children" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="pax-row">
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">Infants</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Under 2, no seat</div>
+              </div>
+              <div class="pax-counter">
+                <button type="button" class="counter-btn" data-type="infants" data-delta="-1">−</button>
+                <span class="counter-val" id="infantsCount">0</span>
+                <button type="button" class="counter-btn" data-type="infants" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:12px;">Cabin Class</div>
+            <div class="cabin-toggle">
+              <button type="button" class="cabin-btn active" data-cabin="Economy">Economy</button>
+              <button type="button" class="cabin-btn" data-cabin="Business">Business</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Button -->
+        <button type="submit" class="search-submit-btn" id="searchSubmitBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="search_btn">Search flights</span>
+        </button>
+      </form>
+
+      <div class="quick-routes">
+        <span>Popular searches:</span>
+        <button type="button" class="quick-chip" data-from="Tashkent" data-fcode="TAS" data-to="Dubai" data-tcode="DXB">Tashkent → Dubai</button>
+        <button type="button" class="quick-chip" data-from="Tashkent" data-fcode="TAS" data-to="Istanbul" data-tcode="IST">Tashkent → Istanbul</button>
+        <button type="button" class="quick-chip" data-from="London" data-fcode="LHR" data-to="Paris" data-tcode="CDG">London → Paris</button>
+        <button type="button" class="quick-chip" data-from="New York" data-fcode="JFK" data-to="Tokyo" data-tcode="HND">New York → Tokyo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE SEARCH RESULTS SECTION ================= -->
+  <section class="results-section" id="searchResultsSection">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:20px;">
+        <div>
+          <h2 class="section-title" id="resultsHeading">Flights from Tashkent to Istanbul</h2>
+          <p class="section-sub" id="resultsSubheading">Illustrative demo fares • Updated just now</p>
+        </div>
+        <button class="btn-outline" id="closeResultsBtn">✕ Clear search</button>
+      </div>
+
+      <div class="results-layout">
+        <!-- Filters Sidebar -->
+        <aside class="filter-card">
+          <div class="filter-group">
+            <div class="filter-title">Stops</div>
+            <label class="checkbox-label">
+              <input type="checkbox" class="stop-filter" value="0" checked /> Direct (Non-stop)
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="stop-filter" value="1" checked /> 1 Stop
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Max Price (<span id="filterCurrCode">USD</span>)</div>
+            <input type="range" class="range-slider" id="maxPriceRange" min="100" max="2000" value="2000" />
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600; margin-top:6px;">
+              <span>Min</span>
+              <span id="maxPriceValue">$2,000</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Sort By</div>
+            <select id="sortResultsSelect" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); font-weight:600; font-family:inherit;">
+              <option value="cheapest">Cheapest first</option>
+              <option value="fastest">Fastest duration</option>
+              <option value="earliest">Earliest departure</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- Flight Results List -->
+        <div id="resultsListContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLIGHT TICKET CAROUSEL ================= -->
+  <section class="section" id="deals-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title" data-i18n="ticket_carousel_title">Hot flight ticket deals</h2>
+          <p class="section-sub" data-i18n="ticket_carousel_sub">
+            Sample airline fares found by travelers recently (illustrative demo prices)
+          </p>
+        </div>
+        <div class="carousel-controls">
+          <button class="ctrl-btn" id="ticketPrevBtn" aria-label="Previous tickets">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="ctrl-btn" id="ticketNextBtn" aria-label="Next tickets">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-viewport" id="ticketViewport">
+        <div class="carousel-track" id="ticketTrack">
+          <!-- Populated dynamically via JS for infinite loop & drag support -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESTINATION CAROUSEL ================= -->
+  <section class="section section-alt" id="destinations-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title" data-i18n="dest_carousel_title">Explore top destinations</h2>
+          <p class="section-sub" data-i18n="dest_carousel_sub">
+            Curated cities with matched photography and sample starting round-trip fares
+          </p>
+        </div>
+        <div class="carousel-controls">
+          <button class="ctrl-btn" id="destPrevBtn" aria-label="Previous destinations">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="ctrl-btn" id="destNextBtn" aria-label="Next destinations">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-viewport" id="destViewport">
+        <div class="carousel-track" id="destTrack">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POPULAR DESTINATIONS & CATEGORIES ================= -->
+  <section class="section" id="categories-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title">Popular destinations & flight collections</h2>
+          <p class="section-sub">Browse handpicked routes across key travel categories</p>
+        </div>
+      </div>
+
+      <div class="category-tabs reveal" id="categoryTabs">
+        <button class="cat-tab active" data-cat="popular">Popular destinations</button>
+        <button class="cat-tab" data-cat="cheapest">Cheapest flights</button>
+        <button class="cat-tab" data-cat="trending">Trending travel destinations</button>
+        <button class="cat-tab" data-cat="weekend">Weekend trips</button>
+        <button class="cat-tab" data-cat="international">International flights</button>
+      </div>
+
+      <div class="cat-grid reveal" id="categoryGrid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE AVIASALES ================= -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title">Why choose Aviasales?</h2>
+          <p class="section-sub">Built to help travelers find the smartest flight options without markup</p>
+        </div>
+      </div>
+
+      <div class="features-grid reveal">
+        <div class="feature-card">
+          <div class="feature-icon">💸</div>
+          <h3 class="feature-title">Zero hidden markups</h3>
+          <p class="feature-desc">We never add commission to ticket prices. You see the exact fare offered by airlines and verified booking agencies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">720+ airlines compared</h3>
+          <p class="feature-desc">From major international carriers to regional low-cost airlines, our engine scans hundreds of combinations in seconds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3 class="feature-title">Flexible price calendar</h3>
+          <p class="feature-desc">Spot the cheapest days to fly across an entire month and save up to 40% simply by shifting your departure by a day.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3 class="feature-title">Smart fare alerts</h3>
+          <p class="feature-desc">Track your favorite routes and get notified immediately when airlines drop prices or launch flash sales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW TO FIND CHEAP FLIGHTS ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title">How to find cheap flights</h2>
+          <p class="section-sub">Four proven strategies used by frequent flyers</p>
+        </div>
+      </div>
+
+      <div class="steps-grid reveal">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="feature-title">Book 4–8 weeks ahead</h3>
+          <p class="feature-desc">International routes typically hit their lowest fare window 1 to 2 months prior to takeoff before late-booking spikes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="feature-title">Fly mid-week</h3>
+          <p class="feature-desc">Tuesdays and Wednesdays consistently show lower demand and cheaper seats compared to Friday and Sunday peaks.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="feature-title">Compare nearby airports</h3>
+          <p class="feature-desc">Searching metro-area codes (like LON or NYC) reveals secondary airports with significantly lower landing taxes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3 class="feature-title">Check 1-stop combinations</h3>
+          <p class="feature-desc">Connecting through major hubs like Istanbul, Dubai, or Doha often cuts long-haul ticket costs in half.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRAVEL INSPIRATION ================= -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title">Travel inspiration & guides</h2>
+          <p class="section-sub">City guides, visa tips, and seasonal itineraries from our editorial team</p>
+        </div>
+      </div>
+
+      <div class="insp-grid reveal">
+        <article class="insp-card">
+          <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80" alt="Istanbul Bosphorus Skyline" class="insp-img" loading="lazy" />
+          <div class="insp-overlay">
+            <span class="insp-tag">City Guide</span>
+            <h3 class="insp-title">48 Hours in Istanbul: Bosphorus Ferries & Historic Bazaars</h3>
+            <p class="insp-meta">5 min read • Best visited April–October</p>
+          </div>
+        </article>
+
+        <article class="insp-card">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80" alt="Tokyo Neon Skyline" class="insp-img" loading="lazy" />
+          <div class="insp-overlay">
+            <span class="insp-tag">Smart Routes</span>
+            <h3 class="insp-title">How to Plan a Budget-Friendly Spring Trip to Tokyo</h3>
+            <p class="insp-meta">7 min read • Rail passes & flight timing</p>
+          </div>
+        </article>
+
+        <article class="insp-card">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Paris Eiffel Tower" class="insp-img" loading="lazy" />
+          <div class="insp-overlay">
+            <span class="insp-tag">Weekend Escape</span>
+            <h3 class="insp-title">Autumn in Paris: Quiet Cafés, Museums & Off-Peak Fares</h3>
+            <p class="insp-meta">4 min read • Save up to 30% in November</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER SUBSCRIPTION ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter-box reveal">
+        <div class="newsletter-text">
+          <h2>Get secret flight deals in your inbox</h2>
+          <p>Subscribe to our weekly price-drop digest. No spam — only genuine airline sales and mistake fares.</p>
+        </div>
+        <div style="flex:1; max-width:460px; width:100%;">
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email address" required />
+            <button type="submit" class="btn-yellow">Subscribe</button>
+          </form>
+          <div class="newsletter-msg" id="newsletterFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ACCORDION ================= -->
+  <section class="section section-alt" id="faq-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-sub">Everything you need to know about searching and booking flights</p>
+        </div>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item active">
+          <button class="faq-question">
+            <span>How does Aviasales find cheaper airline tickets?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Aviasales searches across over 720 airlines, low-cost carriers, and trusted online travel agencies simultaneously. Because we don't sell tickets directly or add agency fees, we redirect you straight to the provider offering the lowest verified rate.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Are the prices shown on this demo platform live booking fares?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              No. All routes, flight schedules, and ticket prices displayed in this web application are realistic sample demo data created for showcase and interactive exploration purposes.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I change the currency and language across the entire site?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes! Use the currency selector (USD, EUR, UZS, GBP) and language switcher (EN, UZ, RU) in the top navigation bar to dynamically recalculate all ticket prices and translate key interface labels.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is checked baggage included in the displayed ticket prices?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Base fares typically include standard cabin carry-on luggage (7–10 kg). Checked baggage allowances vary by airline and fare class, and are clearly indicated before finalizing your reservation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROFESSIONAL FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo" style="color:white;">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            </div>
+            <span>aviasales</span>
+          </a>
+          <p>
+            Smart flight search engine helping millions of travelers compare airline tickets, explore destinations, and book smarter.
+          </p>
+          <div class="social-links">
+            <a href="#footer" class="social-btn" aria-label="Twitter / X">𝕏</a>
+            <a href="#footer" class="social-btn" aria-label="Instagram">IG</a>
+            <a href="#footer" class="social-btn" aria-label="Telegram">TG</a>
+            <a href="#footer" class="social-btn" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Countries</h4>
+          <ul>
+            <li><a href="#destinations-section">Turkey</a></li>
+            <li><a href="#destinations-section">United Arab Emirates</a></li>
+            <li><a href="#destinations-section">France</a></li>
+            <li><a href="#destinations-section">Japan</a></li>
+            <li><a href="#destinations-section">Italy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Cities</h4>
+          <ul>
+            <li><a href="#categories-section">Istanbul</a></li>
+            <li><a href="#categories-section">Dubai</a></li>
+            <li><a href="#categories-section">Paris</a></li>
+            <li><a href="#categories-section">London</a></li>
+            <li><a href="#categories-section">Seoul</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Airlines</h4>
+          <ul>
+            <li><a href="#deals-section">Turkish Airlines</a></li>
+            <li><a href="#deals-section">Emirates</a></li>
+            <li><a href="#deals-section">Uzbekistan Airways</a></li>
+            <li><a href="#deals-section">Qatar Airways</a></li>
+            <li><a href="#deals-section">Lufthansa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support & Legal</h4>
+          <ul>
+            <li><a href="#faq-section">Help Center</a></li>
+            <li><a href="#faq-section">Booking Guide</a></li>
+            <li><a href="#faq-section">Privacy Policy</a></li>
+            <li><a href="#faq-section">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Aviasales Clone Showcase. All rights reserved.</span>
+        <span>Note: All flight schedules & prices shown are illustrative demo data.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LOGIN MODAL ================= -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeLoginModal">×</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <div class="logo-icon">✈️</div>
+        <h3 style="font-size:1.3rem; font-weight:800;">Sign in to Aviasales</h3>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">
+        Save favorite routes, sync price alerts, and access faster checkout across devices.
+      </p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="loginNameInput" placeholder="e.g. Alex Morgan" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmailInput" placeholder="alex@example.com" required />
+        </div>
+        <button type="submit" class="btn-yellow" style="width:100%; margin-top:6px;">Continue to Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TICKET BOOKING PREVIEW MODAL ================= -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeBookingModal">×</button>
+      <div style="display:inline-block; background:#FEF9C3; color:#854D0E; font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px;">
+        DEMO BOOKING SUMMARY
+      </div>
+      <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:6px;" id="modalRouteTitle">Tashkent → Istanbul</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:18px;" id="modalAirlineMeta">Turkish Airlines • Non-stop</p>
+
+      <div style="background:var(--bg-muted); border-radius:14px; padding:16px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Departure</div>
+          <div style="font-weight:800; font-size:1.1rem;" id="modalDepTime">08:40</div>
+          <div style="font-size:0.8rem;" id="modalDate">15 Dec 2026</div>
+        </div>
+        <div style="text-align:center; color:var(--text-muted); font-size:0.8rem;">
+          <div id="modalDuration">5h 15m</div>
+          <div>✈️ ───────</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.78rem; color:var(--text-muted);">Arrival</div>
+          <div style="font-weight:800; font-size:1.1rem;" id="modalArrTime">11:55</div>
+          <div style="font-size:0.8rem;">Local time</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <span style="font-weight:600; color:var(--text-muted);">Total Demo Fare</span>
+        <span style="font-size:1.5rem; font-weight:800; color:var(--text-main);" id="modalPrice">$248</span>
+      </div>
+
+      <button type="button" class="btn-yellow" style="width:100%;" id="confirmDemoBookBtn">
+        Confirm Demo Reservation
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox">
+    <span>✅</span>
+    <span id="toastMsg">Action completed!</span>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
